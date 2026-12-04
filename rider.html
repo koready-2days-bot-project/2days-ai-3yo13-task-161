@@ -1,1 +1,47 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lieferoo Rider</title><link rel="stylesheet" href="style.css"></head><body><div class="container"><h1>Lieferoo</h1><h2>외국인 고객 정보</h2><div id="orderInfo"><p><strong>주소:</strong> <span id="addr"></span></p><p><strong>특별 요청:</strong> <span id="req"></span></p><p><strong>상태:</strong> <span id="status"></span></p></div><button id="deliveredBtn">배달 완료 처리</button><p id="msg" class="msg"></p></div><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Lieferoo – Rider View</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Lieferoo</h1></header>
+  <main>
+    <h2>주문 상세 (한국어)</h2>
+    <div id="orderDetails">
+      <p><strong>주소:</strong> <span id="addr"></span></p>
+      <p><strong>특별 요청:</strong> <span id="req"></span></p>
+      <p><strong>상태:</strong> <span id="status"></span></p>
+      <button id="toggleStatus">Mark as Delivered</button>
+    </div>
+    <p id="error" class="error hidden"></p>
+  </main>
+<script>
+const addrEl=document.getElementById('addr');
+const reqEl=document.getElementById('req');
+const statusEl=document.getElementById('status');
+const toggleBtn=document.getElementById('toggleStatus');
+const errorEl=document.getElementById('error');
+const addrData=localStorage.getItem('selectedAddress');
+if(!addrData){errorEl.textContent='No order data found.';errorEl.classList.remove('hidden');}
+else{
+  const addr=JSON.parse(addrData);
+  addrEl.textContent=addr.road_address_ko || 'N/A';
+  const note=localStorage.getItem('note')||'';
+  reqEl.textContent=note||'(없음)';
+  const status=localStorage.getItem('orderStatus')||'delivering';
+  statusEl.textContent=status==="delivering"?"배달 중":"배달 완료";
+  toggleBtn.textContent=status==='delivering'?'배달 완료 처리':'배달 중으로 되돌리기';
+}
+
+toggleBtn.addEventListener('click',()=>{
+  let cur=localStorage.getItem('orderStatus')||'delivering';
+  cur=cur==='delivering'?'delivered':'delivering';
+  localStorage.setItem('orderStatus',cur);
+  statusEl.textContent=cur==='delivering'?'배달 중':'배달 완료';
+  toggleBtn.textContent=cur==='delivering'?'배달 완료 처리':'배달 중으로 되돌리기';
+});
+</script>
+</body>
+</html>
