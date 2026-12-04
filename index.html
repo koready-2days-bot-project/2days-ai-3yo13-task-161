@@ -2,65 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Lieferoo – Order</title>
+<title>Lieferoo - Order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1>Lieferoo</h1></header>
-  <main>
-    <h2>Enter delivery details (English)</h2>
-    <form id="orderForm">
-      <label for="addressSearch">Address</label>
-      <input type="text" id="addressSearch" placeholder="Start typing address..." autocomplete="off" required />
-      <ul id="suggestions" class="hidden"></ul>
-      <br/>
-      <label for="note">Special request</label>
-      <textarea id="note" rows="3" placeholder="Any special request"></textarea>
-      <br/>
-      <button type="submit">Proceed to rider view</button>
-    </form>
-    <p id="error" class="error hidden"></p>
-  </main>
-<script>
-const addressInput=document.getElementById('addressSearch');
-const suggestions=document.getElementById('suggestions');
-const errorEl=document.getElementById('error');
-let addresses=[];
-fetch('data/B1_sample_addresses.json')
-  .then(r=>r.json())
-  .then(d=>{addresses=d.addresses;})
-  .catch(()=>{errorEl.textContent='Failed to load address data.';errorEl.classList.remove('hidden');});
-addressInput.addEventListener('input',()=>{
-  const query=addressInput.value.toLowerCase();
-  const matches=addresses.filter(a=>a.road_address_en.toLowerCase().includes(query)||a.building_name_en?.toLowerCase().includes(query));
-  suggestions.innerHTML='';
-  if(query && matches.length){
-    matches.slice(0,5).forEach(a=>{
-      const li=document.createElement('li');
-      li.textContent=a.road_address_en;
-      li.dataset.id=a.address_id;
-      li.addEventListener('click',()=>{selectAddress(a);});
-      suggestions.appendChild(li);
-    });
-    suggestions.classList.remove('hidden');
-  } else {
-    suggestions.classList.add('hidden');
-  }
-});
-function selectAddress(addr){
-  addressInput.value=addr.road_address_en;
-  localStorage.setItem('selectedAddress',JSON.stringify(addr));
-  suggestions.classList.add('hidden');
-}
-document.getElementById('orderForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const stored=localStorage.getItem('selectedAddress');
-  if(!stored){errorEl.textContent='Please select an address from the list.';errorEl.classList.remove('hidden');return;}
-  const note=document.getElementById('note').value.trim();
-  localStorage.setItem('note',note);
-  localStorage.setItem('orderStatus','delivering');
-  window.location.href='rider.html';
-});
-</script>
+<h1>Lieferoo</h1>
+<h2>Enter delivery details</h2>
+<form id="orderForm">
+<label for="addressSelect">Address</label>
+<select id="addressSelect" required></select>
+<br>
+<label for="note">Special request</label>
+<textarea id="note" placeholder="Any note"></textarea>
+<br>
+<button type="submit">Proceed to Rider view</button>
+</form>
+<script src="script.js"></script>
 </body>
 </html>
